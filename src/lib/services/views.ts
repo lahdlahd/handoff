@@ -304,6 +304,8 @@ export async function verify(query: string) {
   if (!o) return { found: false as const };
   let nodeStatus: string | null = null;
   let checkedLive = false;
+  // No hold invoice was ever made: nothing can have been paid, so there is nothing to ask the node.
+  const noPayment = !o.payment_hash;
   if (o.payment_hash) {
     try {
       nodeStatus = await fiber().getInvoiceStatus(o.payment_hash);
@@ -329,6 +331,7 @@ export async function verify(query: string) {
     price: o.price,
     result: plain, // paid | locked | refunded | not_paid
     checkedLive,
+    noPayment,
     checkedAt: now(),
   };
 }

@@ -67,7 +67,11 @@ function VerifyInner() {
                     <span className="num">{naira(r.price)}</span> — {LABEL[r.result].line}
                   </p>
                   <p className="mt-3 text-sm text-muted">
-                    {r.checkedLive ? `Checked from the vendor's payment node at ${clock(r.checkedAt)}.` : "The vendor's payment node didn't answer, so this shows Handoff's last record. Try again in a minute."}
+                    {r.noPayment
+                      ? `The buyer never locked a payment for this order. Checked at ${clock(r.checkedAt)}.`
+                      : r.checkedLive
+                        ? `Checked from the vendor's payment node at ${clock(r.checkedAt)}.`
+                        : "The vendor's payment node didn't answer, so this shows Handoff's last record. Try again in a minute."}
                   </p>
                 </div>
               </div>
