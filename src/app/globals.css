@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* "Ink and Emerald" design system (brief 5.1). */
+@theme {
+  --color-paper: #f6f8fb;
+  --color-mist: #e3e8ef;
+  --color-ink: #0b1f3a;
+  --color-ink-light: #14305a;
+  --color-ink-text: #0f172a;
+  --color-body: #475569;
+  /* Captions: #64748B instead of #94A3B8 so small text keeps WCAG AA contrast on white. */
+  --color-muted: #64748b;
+  --color-brand: #0f9d6e;
+  --color-brand-dark: #0b7f59;
+  --color-locked: #2563eb;
+  --color-out: #6366f1;
+  --color-pending: #d97706;
+  --color-steel: #64748b;
+  --color-danger: #dc2626;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+}
+
+/* In the base layer, so utility classes (e.g. text-white on a heading) still win. */
+@layer base {
+  html { background: var(--color-paper); color: var(--color-body); }
+  body { font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+  @media (min-width: 768px) { body { font-size: 16px; } }
+  h1, h2, h3, h4 { color: var(--color-ink-text); font-weight: 700; letter-spacing: -0.01em; }
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in { from { transform: scale(0.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.fade-in { animation: fade-in 150ms ease-out; }
+.pop-in { animation: pop-in 200ms ease-out; }
+.skeleton {
+  background: linear-gradient(90deg, #eef2f7 0px, #f8fafc 120px, #eef2f7 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .pop-in, .skeleton { animation: none; }
+  * { transition: none !important; }
+}
